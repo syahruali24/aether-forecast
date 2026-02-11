@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather · Premium Forecast</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .heading-font {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .sky-gradient {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .glass {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    }
+    
+    .glass-strong {
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.2);
+    }
+    
+    .search-glass {
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: all 0.3s ease;
+    }
+    
+    .search-glass:focus {
+      background: rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 4px 16px 0 rgba(31, 38, 135, 0.1);
+      outline: none;
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.6s ease-in;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .forecast-card {
+      transition: all 0.3s ease;
+    }
+    
+    .forecast-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px 0 rgba(31, 38, 135, 0.25);
+    }
+    
+    .detail-card {
+      transition: all 0.3s ease;
+    }
+    
+    .detail-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.25);
+    }
+  </style>
+</head>
+<body class="sky-gradient min-h-screen">
+  <div class="container mx-auto px-4 py-8 max-w-7xl">
+    <!-- Header with Search -->
+    <div class="fade-in mb-12">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <h1 class="heading-font text-5xl md:text-6xl font-bold text-white mb-2 tracking-tight">Weather</h1>
+          <p class="text-white/80 text-lg font-light">Premium forecast experience</p>
+        </div>
+        <div class="relative w-full md:w-96">
+          <input 
+            type="text" 
+            id="searchInput"
+            placeholder="Search location..." 
+            class="search-glass w-full px-6 py-4 rounded-2xl text-white placeholder-white/60 font-medium"
+          />
+          <svg class="absolute right-6 top-1/2 -translate-y-1/2 w-5 h-5 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Current Weather Card -->
+    <div class="fade-in mb-8" style="animation-delay: 0.1s;">
+      <div class="glass-strong rounded-3xl p-8 md:p-12">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+          <div class="flex-1">
+            <div class="flex items-center gap-3 mb-4">
+              <svg class="w-6 h-6 text-white/80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+              <h2 class="text-2xl md:text-3xl font-semibold text-white" id="cityName">San Francisco</h2>
+            </div>
+            <div class="flex items-baseline gap-2 mb-6">
+              <span class="heading-font text-8xl md:text-9xl font-bold text-white" id="currentTemp">68</span>
+              <span class="text-5xl md:text-6xl text-white/80 font-light">°F</span>
+            </div>
+            <div class="flex items-center gap-4 mb-4">
+              <span class="text-2xl md:text-3xl text-white font-medium" id="condition">Partly Cloudy</span>
+            </div>
+            <div class="flex items-center gap-6 text-white/80 text-lg">
+              <div class="flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+                </svg>
+                <span id="highTemp">72°</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+                <span id="lowTemp">58°</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex-shrink-0">
+            <div class="w-48 h-48 md:w-64 md:h-64 flex items-center justify-center">
+              <svg class="w-full h-full text-white/90" fill="none" stroke="currentColor" viewBox="0 0 24 24" id="weatherIcon">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Cards Grid -->
+    <div class="fade-in grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-8" style="animation-delay: 0.2s;">
+      <!-- Humidity -->
+      <div class="glass rounded-2xl p-6 detail-card">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+            </svg>
+          </div>
+        </div>
+        <p class="text-white/70 text-sm font-medium mb-1">Humidity</p>
+        <p class="text-white text-3xl font-semibold" id="humidity">65<span class="text-xl text-white/70">%</span></p>
+      </div>
+
+      <!-- Wind -->
+      <div class="glass rounded-2xl p-6 detail-card">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+            </svg>
+          </div>
+        </div>
+        <p class="text-white/70 text-sm font-medium mb-1">Wind Speed</p>
+        <p class="text-white text-3xl font-semibold" id="windSpeed">12<span class="text-xl text-white/70">mph</span></p>
+      </div>
+
+      <!-- UV Index -->
+      <div class="glass rounded-2xl p-6 detail-card">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+          </div>
+        </div>
+        <p class="text-white/70 text-sm font-medium mb-1">UV Index</p>
+        <p class="text-white text-3xl font-semibold" id="uvIndex">6<span class="text-xl text-white/70"> Moderate</span></p>
+      </div>
+
+      <!-- Visibility -->
+      <div class="glass rounded-2xl p-6 detail-card">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+            </svg>
+          </div>
+        </div>
+        <p class="text-white/70 text-sm font-medium mb-1">Visibility</p>
+        <p class="text-white text-3xl font-semibold" id="visibility">10<span class="text-xl text-white/70">mi</span></p>
+      </div>
+    </div>
+
+    <!-- 5-Day Forecast -->
+    <div class="fade-in" style="animation-delay: 0.3s;">
+      <h3 class="text-2xl font-semibold text-white mb-6">5-Day Forecast</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-6" id="forecastContainer">
+        <!-- Forecast cards will be inserted here by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
